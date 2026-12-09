@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-label="文件上传插件图标">
+  <defs>
+    <!-- 主背景渐变 -->
+    <linearGradient id="upBg" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%"   stop-color="#4F8DFD"/>
+      <stop offset="50%"  stop-color="#6D7BF7"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <!-- 顶部高光 -->
+    <linearGradient id="upGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆角方形底座 -->
+  <rect width="256" height="256" rx="58" fill="url(#upBg)"/>
+  <rect width="256" height="256" rx="58" fill="url(#upGloss)"/>
+
+  <!-- 曲别针居中，缩放并平移到图标中心 -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round"
+     transform="translate(128 128) scale(7) translate(-12.6 -11.4)">
+    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+  </g>
+</svg>
