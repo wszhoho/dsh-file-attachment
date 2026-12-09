@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write        # Trusted Publishing（OIDC）发布 npm 包所需
 
 jobs:
   release:
@@ -121,3 +122,18 @@ jobs:
           gh release delete "$TAG" --yes 2>/dev/null || true
           gh release create "$TAG" --title "$TAG" --notes-file /tmp/notes-final.md
           echo "✅ Release $TAG 发布完成"
+
+      # ===== npm 发布：Trusted Publishing（OIDC），无需 NPM_TOKEN =====
+      # 前置条件：npmjs.com → 本包 Settings → Trusted Publisher → 选 GitHub Actions，
+      #           填仓库 wszhoho/dsh-file-attachment、workflow 文件名 release.yml。
+      # 要求：Node ≥ 22.14、npm CLI ≥ 11.5.1（Node 24 自带 npm 11.x，满足要求）。
+      - name: 安装 Node（含 npm 11）
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 升级 npm（Trusted Publishing 需 npm ≥ 11.5.1）
+        run: npm install -g npm@latest
+
+      - name: npm publish（OIDC 鉴权）
+        run: npm publish --access public
