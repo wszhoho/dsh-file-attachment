@@ -2,6 +2,13 @@
 
 本插件更新日志遵循 Keep a Changelog 风格，版本号遵循语义化版本。
 
+## [0.7.7] - 2026-12-13
+
+### 变更
+
+- **peer 依赖范围补齐 dsh 0.3.x**：由五段并集精简为三段 `>=0.1.0-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`，覆盖 0.1/0.2/0.3 全部稳定版与各 0.0 位的 rc/alpha/beta。此前发布的 0.7.6 上界止于 `<0.3.0-0`，宿主升到 0.3.0-rc.1 后 `pnpm install` 会报 peer 冲突警告——本版修复。（说明：semver 的预发布门槛使得「单段 `>=0.1.0-rc.1 <0.4.0-0`」无法匹配 `0.3.0-rc.1`，故必须按 minor 分段。）已在 0.3.0-rc.1 上抽查 `@deepseek-ai/dsh-tools` 的 `defineTool`、`@deepseek-ai/dsh-client-ui-primitives` 的 `FileTypeIcon`、宿主事件 `agent/created` 与 `session/event`、`webServer` 服务，均未变化。
+- **插件图标**：补充 `icon.svg`（随 0.7.6 发布，此前更新日志遗漏）。
+
 ## [0.7.5] - 2026-11-18
 
 ### 变更
