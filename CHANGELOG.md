@@ -2,6 +2,12 @@
 
 本插件更新日志遵循 Keep a Changelog 风格，版本号遵循语义化版本。
 
+## [0.7.9] - 2026-12-14
+
+### 修复
+
+- **修复卸载/禁用插件后重装报 `duplicate prefix route "/dsh-file-attachment"`**：`registerRoutes` 此前丢弃了 `webServer.register()` 返回的注销函数，路由注册不随插件 scope 回收而注销；插件被卸载/禁用后路由残留在宿主 webServer 路由表里，重新安装时再次注册同前缀即抛该异常（须重启 dsh 进程清掉路由表才能恢复）。现将注册包进 `ctx.effect`，回收时调用 `dispose()` 注销路由，与 `dsh-simplessh`、`dsh-skill-mcp`、`dsh-sessiondel` 的注册写法对齐。
+
 ## [0.7.7] - 2026-12-13
 
 ### 变更
