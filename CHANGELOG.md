@@ -2,6 +2,12 @@
 
 本插件更新日志遵循 Keep a Changelog 风格，版本号遵循语义化版本。
 
+## [0.7.12] - 2026-12-20
+
+### 修复
+
+- **修复设置页保存必报「保存失败」**：服务端 `dedupeTypes()` 误写 `return out`（未定义变量）导致 `POST /dsh-file-attachment/config` 抛 `ReferenceError: out is not defined`，任何保存都无法落盘（0.7.10 引入）。改为 `return typed` 后保存恢复正常，与视觉模型是否填写无关。
+
 ## [0.7.11] - 2026-12-20
 
 ### 变更
