@@ -2,6 +2,13 @@
 
 本插件更新日志遵循 Keep a Changelog 风格，版本号遵循语义化版本。
 
+## [0.7.14] - 2026-12-20
+
+### 内部
+
+- 抽离纯 Node 配置模块 `lib/config.js`（`normalizeTypeList` / `dedupeTypes` / `normalizeVlm` / `readConfig` / `writeConfig`），`readConfig()` 读取时也执行跨分类去重与 `log` 迁移，老配置无需先保存即可在设置页正确显示。
+- 新增 `npm test` 回归测试（`test/config.test.mjs`，7 项，覆盖 0.7.11 清空视觉模型、0.7.12 保存、0.7.13 `log` 迁移）和 `npm run check` 语法检查；发布工作流在打 tag / npm publish 前强制运行，避免未验证代码直接发布。
+
 ## [0.7.13] - 2026-12-20
 
 ### 修复

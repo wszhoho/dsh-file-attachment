@@ -38,6 +38,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - name: 运行回归测试与语法检查
+        run: |
+          npm test
+          npm run check
+
       - name: 同步 package.json 版本
         run: |
           VER="${{ github.event.inputs.version }}"
