@@ -183,4 +183,4 @@ For detailed behavior, settings, architecture, and development notes, see the Ch
 
 ## License
 
-MIT
+MITNC-1.1
