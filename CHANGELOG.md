@@ -2,6 +2,12 @@
 
 本插件更新日志遵循 Keep a Changelog 风格，版本号遵循语义化版本。
 
+## [0.7.17] - 2027-01-01
+
+### 修复
+
+- **与 dsh-easyrewrite 共存时历史会话区图片不显示**：dsh-easyrewrite 以 `priority: -1` 注册 `conversation.chat.node` 的 `user` shadow 行（slot 语义 lowest wins），遮蔽了官方用户行；本插件仅链式包装官方 entry（`priority === 0`），包装对象不再被渲染，历史消息里的 `@图片路径` 退化为 easyrewrite 纯文本气泡（`.dsh-easyrewrite-bubble`）里的原始路径文本，缩略图消失。现新增对该气泡的 DOM 补偿（与 0.7.3 steering 补偿同款手法）：扫描气泡文本节点，`@图片路径` 就地替换为缩略图（`/api/file?path=` + 点击 Lightbox，`stopPropagation` 避免误触发气泡的点击编辑）。幂等标记随文本长度失效，编辑态气泡（含 `textarea`/`input`/`contenteditable`）自动跳过、退出后补回。与 easyrewrite 的渲染方式彻底解耦，两种插件任意加载顺序均兼容。
+
 ## [0.7.14] - 2026-12-20
 
 ### 内部
